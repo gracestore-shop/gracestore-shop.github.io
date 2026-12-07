@@ -36,7 +36,7 @@
 <main class="wrap">
   <section class="controls" aria-label="상품 검색">
     <div class="categories" role="group" aria-label="상품 카테고리">
-      <button type="button" data-category="fashion" aria-pressed="false">패션</button>
+      <button type="button" data-category="fashion" aria-pressed="true">패션</button>
       <button type="button" data-category="beauty" aria-pressed="false">뷰티</button>
       <button type="button" data-category="home" aria-pressed="false">생활 용품</button>
       <button type="button" data-category="food" aria-pressed="false">먹거리</button>
@@ -66,7 +66,7 @@ const items = document.getElementById('items');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 const categories = document.querySelectorAll('[data-category]');
-let selectedCategory = '';
+let selectedCategory = null;
 const format = (id) => String(id).padStart(2, '0');
 const normalize = (value) => value.normalize('NFKC').trim().toLowerCase();
 const initialQuery = new URLSearchParams(location.search).get('q');
@@ -121,13 +121,17 @@ function card(product) {
 
 function render() {
   const value = normalize(search.value);
+  const activeCategory = selectedCategory ?? (value ? '' : 'fashion');
+  for (const button of categories) {
+    button.setAttribute('aria-pressed', String(button.dataset.category === activeCategory));
+  }
   const results = catalog.filter((product) => (
-    (!selectedCategory || product.category === selectedCategory) && matches(product, value)
+    (!activeCategory || product.category === activeCategory) && matches(product, value)
   ));
   items.replaceChildren(...results.map(card));
   count.textContent = results.length + '개';
   empty.hidden = results.length > 0;
-  empty.textContent = selectedCategory
+  empty.textContent = activeCategory
     ? '이 카테고리에 검색 결과가 없어요. 선택한 카테고리를 다시 누르면 전체에서 검색해요.'
     : '검색 결과가 없어요. 통합 번호나 상품명으로 다시 찾아보세요.';
   clear.hidden = !search.value;
@@ -142,11 +146,7 @@ clear.addEventListener('click', () => {
 });
 for (const button of categories) {
   button.addEventListener('click', () => {
-    const category = button.dataset.category;
-    selectedCategory = selectedCategory === category ? '' : category;
-    for (const option of categories) {
-      option.setAttribute('aria-pressed', String(option.dataset.category === selectedCategory));
-    }
+    selectedCategory = button.getAttribute('aria-pressed') === 'true' ? '' : button.dataset.category;
     render();
   });
 }
