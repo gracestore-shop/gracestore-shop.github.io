@@ -114,6 +114,7 @@ function on(){if(b.querySelector('iframe'))r.classList.add('with-cp');}on();wind
 </main>
 <footer class="wrap bottom">GraceStore SHOP · GraceStore LIFE</footer>
 <script type="application/json" id="catalog">[
+{"id":109,"original":109,"group":"shop","title":"셀럽당 체크 스몰 정장 반바지 투피스 (레드·네이비)","platform":"쿠팡","url":"https://link.coupang.com/a/jJeLOyEzSK","image":"./product-109-celebdang-check-two-piece.jpg","category":"fashion"},
 {"id":107,"original":107,"group":"shop","title":"벨로리 기모 소프트 후리스 자켓 (아이보리)","platform":"쿠팡","url":"https://link.coupang.com/a/jHEMRRxYiW","image":"./product-107-bellory-ivory-fleece-jacket.jpg","category":"fashion"},
 {"id":106,"original":106,"group":"shop","title":"잘빠진 네아 코듀로이 융털기모 A라인 롱스커트 (블랙)","platform":"쿠팡","url":"https://link.coupang.com/a/jFZO9Cd8A8","image":"./product-106-jalppajin-black-corduroy-long-skirt.jpg","category":"fashion"},
 {"id":105,"original":105,"group":"shop","title":"타니즈 클로든 히든 버튼 와이드 카라 롱코트 (블랙)","platform":"쿠팡","url":"https://link.coupang.com/a/jFqmwdo0rs","image":"./product-105-tanizu-black-long-coat.jpg","category":"fashion"},
@@ -135,7 +136,7 @@ function matches(product, value) {
   const number = value.match(/^(?:(life|라이프|토스(?:\s*쇼핑)?|shop|샵|쇼핑)\s*)?#?\s*(\d+)\s*번?$/i);
   if (number) {
     const id = Number(number[2]);
-    if (!number[1] && (id === 97 || id === 98 || id === 99 || id === 100 || id === 101 || id === 102 || id === 103 || id === 104 || id === 105 || id === 106 || id === 107)) return product.group === 'shop' && product.id === id;
+    if (!number[1] && (id === 97 || id === 98 || id === 99 || id === 100 || id === 101 || id === 102 || id === 103 || id === 104 || id === 105 || id === 106 || id === 107 || id === 109)) return product.group === 'shop' && product.id === id;
     if (!number[1]) return product.id === id || product.original === id;
     if (/^(shop|샵|쇼핑)$/.test(number[1])) return product.group === 'shop' && product.id === id;
     return product.group === 'life' && (product.original === id || product.id === id);
