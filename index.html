@@ -136,7 +136,6 @@ function matches(product, value) {
   const number = value.match(/^(?:(life|라이프|토스(?:\s*쇼핑)?|shop|샵|쇼핑)\s*)?#?\s*(\d+)\s*번?$/i);
   if (number) {
     const id = Number(number[2]);
-    if (!number[1] && (id === 97 || id === 98 || id === 99 || id === 100 || id === 101 || id === 102 || id === 103 || id === 104 || id === 105 || id === 106 || id === 107 || id === 108 || id === 109 || id === 110 || id === 111)) return product.group === 'shop' && product.id === id;
     if (!number[1]) return product.id === id || product.original === id;
     if (/^(shop|샵|쇼핑)$/.test(number[1])) return product.group === 'shop' && product.id === id;
     return product.group === 'life' && (product.original === id || product.id === id);
