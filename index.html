@@ -114,7 +114,7 @@ function on(){if(b.querySelector('iframe'))r.classList.add('with-cp');}on();wind
 </main>
 <footer class="wrap bottom">GraceStore SHOP · GraceStore LIFE</footer>
 <script type="application/json" id="catalog">[
-{"id":110,"original":110,"group":"shop","title":"휠렉스 셔츠 레이어드 A라인 롱원피스 2종 세트 (블랙)","platform":"쿠팡","url":"https://link.coupang.com/a/jKbw7T4xPg","image":"./product-110-wheelex-shirt-layered-dress.jpg","category":"fashion"},{"id":109,"original":109,"group":"shop","title":"셀럽당 체크 스몰 정장 반바지 투피스 (레드·네이비)","platform":"쿠팡","url":"https://link.coupang.com/a/jJeLOyEzSK","image":"./product-109-celebdang-check-two-piece.jpg","category":"fashion"},{"id":108,"original":108,"group":"shop","title":"꿀이구마 호박 찹쌀 약과, 30g, 30개","platform":"토스쇼핑","url":"https://toss.shopping/_m/9nQLP35y","image":"./product-108-kkuliguma-pumpkin-yakgwa.jpg","category":"food"},
+{"id":111,"original":111,"group":"shop","title":"냉동 블랙타이거 새우, 500g, 15마리, 2개","platform":"토스쇼핑","url":"https://toss.shopping/_m/fq1TSWVd","image":"./product-111-bbsusan-black-tiger-shrimp.jpg","category":"food"},{"id":110,"original":110,"group":"shop","title":"휠렉스 셔츠 레이어드 A라인 롱원피스 2종 세트 (블랙)","platform":"쿠팡","url":"https://link.coupang.com/a/jKbw7T4xPg","image":"./product-110-wheelex-shirt-layered-dress.jpg","category":"fashion"},{"id":109,"original":109,"group":"shop","title":"셀럽당 체크 스몰 정장 반바지 투피스 (레드·네이비)","platform":"쿠팡","url":"https://link.coupang.com/a/jJeLOyEzSK","image":"./product-109-celebdang-check-two-piece.jpg","category":"fashion"},{"id":108,"original":108,"group":"shop","title":"꿀이구마 호박 찹쌀 약과, 30g, 30개","platform":"토스쇼핑","url":"https://toss.shopping/_m/9nQLP35y","image":"./product-108-kkuliguma-pumpkin-yakgwa.jpg","category":"food"},
 {"id":107,"original":107,"group":"shop","title":"벨로리 기모 소프트 후리스 자켓 (아이보리)","platform":"쿠팡","url":"https://link.coupang.com/a/jHEMRRxYiW","image":"./product-107-bellory-ivory-fleece-jacket.jpg","category":"fashion"},
 {"id":106,"original":106,"group":"shop","title":"잘빠진 네아 코듀로이 융털기모 A라인 롱스커트 (블랙)","platform":"쿠팡","url":"https://link.coupang.com/a/jFZO9Cd8A8","image":"./product-106-jalppajin-black-corduroy-long-skirt.jpg","category":"fashion"},
 {"id":105,"original":105,"group":"shop","title":"타니즈 클로든 히든 버튼 와이드 카라 롱코트 (블랙)","platform":"쿠팡","url":"https://link.coupang.com/a/jFqmwdo0rs","image":"./product-105-tanizu-black-long-coat.jpg","category":"fashion"},
@@ -136,7 +136,7 @@ function matches(product, value) {
   const number = value.match(/^(?:(life|라이프|토스(?:\s*쇼핑)?|shop|샵|쇼핑)\s*)?#?\s*(\d+)\s*번?$/i);
   if (number) {
     const id = Number(number[2]);
-    if (!number[1] && (id === 97 || id === 98 || id === 99 || id === 100 || id === 101 || id === 102 || id === 103 || id === 104 || id === 105 || id === 106 || id === 107 || id === 108 || id === 109 || id === 110)) return product.group === 'shop' && product.id === id;
+    if (!number[1] && (id === 97 || id === 98 || id === 99 || id === 100 || id === 101 || id === 102 || id === 103 || id === 104 || id === 105 || id === 106 || id === 107 || id === 108 || id === 109 || id === 110 || id === 111)) return product.group === 'shop' && product.id === id;
     if (!number[1]) return product.id === id || product.original === id;
     if (/^(shop|샵|쇼핑)$/.test(number[1])) return product.group === 'shop' && product.id === id;
     return product.group === 'life' && (product.original === id || product.id === id);
