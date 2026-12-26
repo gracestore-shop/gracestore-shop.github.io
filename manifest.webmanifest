@@ -1,0 +1,14 @@
+{
+  "name": "영상 속 상품 모아보기 · GraceStore",
+  "short_name": "GraceStore",
+  "start_url": "/",
+  "scope": "/",
+  "display": "browser",
+  "background_color": "#341519",
+  "theme_color": "#341519",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
