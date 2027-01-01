@@ -63,12 +63,15 @@
   .hero-art::after{background:linear-gradient(90deg,#341519,rgba(52,21,25,.7) 13%,transparent 47%)}
   .hero p:last-child{max-width:49%;font-size:14px}
 }
-/* 튀는 색은 보기 버튼에만 */
+/* 튀는 색은 보기 버튼에만: 쿠팡 빨강, 토스 파랑, 지그재그 분홍 */
 :root{--pop:#c8102e}
 .search svg,.clear,.meta b{color:var(--ink)}
 .search:focus-within{outline-color:var(--ink)}
 .categories button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
-.buy{border:0;border-radius:10px;background:var(--pop);color:#fff;padding:9px 12px;min-height:44px}
+.buy{border:0;border-radius:10px;background:var(--pop);color:#fff;padding:9px 10px;gap:4px;min-height:44px;white-space:nowrap;letter-spacing:-.03em}
+.buy[data-platform="토스쇼핑"]{background:#1b64f2}
+.buy[data-platform="지그재그"]{background:#d61f8c}
+@media(max-width:350px){.buy{font-size:12px;padding:9px 8px}}
 </style>
 </head>
 <body>
@@ -188,6 +191,7 @@ function card(product) {
   info.append(element('b', '', format(shownId) + '번'), element('span', '', source));
   const buy = element('a', 'buy');
   buy.href = product.url;
+  buy.dataset.platform = product.platform;
   buy.target = '_blank';
   buy.rel = 'sponsored noopener';
   buy.setAttribute('aria-label', product.title + ' · ' + product.platform + '에서 보기 · 새 탭');
