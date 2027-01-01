@@ -63,6 +63,12 @@
   .hero-art::after{background:linear-gradient(90deg,#341519,rgba(52,21,25,.7) 13%,transparent 47%)}
   .hero p:last-child{max-width:49%;font-size:14px}
 }
+/* 튀는 색은 보기 버튼에만 */
+:root{--pop:#c8102e}
+.search svg,.clear,.meta b{color:var(--ink)}
+.search:focus-within{outline-color:var(--ink)}
+.categories button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink)}
+.buy{border:0;border-radius:10px;background:var(--pop);color:#fff;padding:9px 12px;min-height:44px}
 </style>
 </head>
 <body>
